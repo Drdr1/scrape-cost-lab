@@ -1,0 +1,9 @@
+[project]
+name = "scrapebench"
+version = "0.1.0"
+description = "Benchmark and audit kit for scraper cost per fetch and time to detect changes"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+scrapebench = "scrapebench.cli:main"

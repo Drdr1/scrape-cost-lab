@@ -1,0 +1,63 @@
+{
+  "name": "40 sources, mixed change rates, 24 hours",
+  "duration_hours": 24,
+  "seed": 7,
+  "meta": {
+    "note": "Synthetic. Prices are typical list-price magnitudes for datacenter vs residential bandwidth, not a quote from any provider."
+  },
+  "tiers": [
+    { "name": "datacenter", "usd_per_gb": 0.6, "latency_s": 0.4 },
+    { "name": "residential", "usd_per_gb": 4.0, "latency_s": 1.2 }
+  ],
+  "source_groups": [
+    {
+      "prefix": "fast-listings",
+      "count": 8,
+      "mean_change_interval_s": 600,
+      "html_bytes": 180000,
+      "asset_bytes": 1400000,
+      "json_bytes": 22000,
+      "needs_browser": true,
+      "supports_conditional": false,
+      "block_rate": { "datacenter": 0.45, "residential": 0.05 },
+      "permitted_min_interval_s": 60
+    },
+    {
+      "prefix": "catalogue",
+      "count": 16,
+      "mean_change_interval_s": 7200,
+      "html_bytes": 140000,
+      "asset_bytes": 900000,
+      "json_bytes": null,
+      "needs_browser": false,
+      "supports_conditional": true,
+      "block_rate": { "datacenter": 0.04, "residential": 0.02 },
+      "permitted_min_interval_s": 300,
+      "robots_disallow_every": 8
+    },
+    {
+      "prefix": "spa-pricing",
+      "count": 8,
+      "mean_change_interval_s": 3600,
+      "html_bytes": 90000,
+      "asset_bytes": 2200000,
+      "json_bytes": null,
+      "needs_browser": true,
+      "supports_conditional": false,
+      "block_rate": { "datacenter": 0.15, "residential": 0.04 },
+      "permitted_min_interval_s": 600
+    },
+    {
+      "prefix": "slow-reference",
+      "count": 8,
+      "mean_change_interval_s": 86400,
+      "html_bytes": 120000,
+      "asset_bytes": 700000,
+      "json_bytes": null,
+      "needs_browser": false,
+      "supports_conditional": true,
+      "block_rate": { "datacenter": 0.02, "residential": 0.01 },
+      "permitted_min_interval_s": 900
+    }
+  ]
+}
